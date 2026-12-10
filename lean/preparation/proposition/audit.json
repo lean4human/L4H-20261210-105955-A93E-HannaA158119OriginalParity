@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the range is empty, and the factorial and X to the zeroth power are one. At n = 1 the reciprocal factor is the inverse of 1 + 2X.",
+      "clause": "original-ogf",
+      "conclusion": "The product of n!, X to the nth power and the reciprocal factors agrees with the frozen display and OEIS MATHEMATICA line 305.",
+      "definitions": "PowerSeries ℤ is ℤ[[X]]. Constant-series embedding gives the integer factor n!, and each denominator contributes its formal multiplicative inverse.",
+      "dependencies": "The target uses Mathlib power series and unit inverses. The source archive identifies this factorial-product expression as the ordinary generating function.",
+      "hypotheses": "Each denominator 1 + 2kX has constant coefficient one and is therefore a formal unit. The series is defined algebraically degree by degree.",
+      "nonvacuity": "The individual series exist for every n, and X to the nth power ensures finite support for the sum in every fixed degree.",
+      "quantifiers": "The sum ranges over all natural n. For fixed n, Finset.range n shifted by one lists exactly k from 1 through n.",
+      "scope_and_credit": "OEIS credits Jean-François Alcover for the MATHEMATICA construction. Paul D. Hanna separately proposed the parity assertion in FORMULA item 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d = 0 only n = 0 can contribute and the term is one, giving the normalization in a158119FZero.",
+      "clause": "coefficientwise-empty-product",
+      "conclusion": "The coefficient identity implements the frozen infinite OGF by a finite sum in each degree, preserving the defining rule for all degrees.",
+      "definitions": "a158119F builds a series from the finsum of integer coefficients in each fixed degree. The empty finite product is the multiplicative identity.",
+      "dependencies": "a158119FCoeff uses a158119SummandOrder for the support bound, and a158119FZero obtains the constant coefficient from the resulting finite sum.",
+      "hypotheses": "Divisibility by X to the nth power gives zero coefficients in lower degrees and supplies finite support for each coefficient sum.",
+      "nonvacuity": "The constant term receives the n = 0 contribution one, and this explicitly constructed series supplies the initial coefficient for reversion.",
+      "quantifiers": "For every degree d the finite sum includes n = 0 through d, and the terms at all larger n have zero coefficient in that degree.",
+      "scope_and_credit": "The archived OEIS code computes a prefix using a formal order term. The frozen coefficientwise interpretation retains the same rule at arbitrary degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero constant term permits formal composition. Q has linear coefficient one because the coefficient of X in the composition is one.",
+      "clause": "formal-reversion",
+      "conclusion": "The inverse satisfies (XF)(Q(X)) = X and Q(0) = 0, matching the frozen README and the original InverseSeries call.",
+      "definitions": "a158119Q is the formal substitution inverse of X times a158119F. The inverse has constant coefficient zero, as upstream Q_zero also records.",
+      "dependencies": "Frozen a158119FZero and Mathlib substInvOfIsUnit give the construction. Upstream lines 60–63 record its zero constant term and inverse equation.",
+      "hypotheses": "Multiplication by X gives XF constant coefficient zero and linear coefficient F(0) = 1. a158119LinearUnit supplies the latter unit condition.",
+      "nonvacuity": "The fixed series Q exists by the computed constant term of F and the formal reversion construction. These supply Q before the parity claim is stated.",
+      "quantifiers": "The inverse is a single series fixed by XF. The parity quantifier ranges over natural indices independently of this construction.",
+      "scope_and_credit": "OEIS A158119 MATHEMATICA line 307 gives InverseSeries[x F[x]], which the target interprets over integer formal power series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B(0) = F(0) = 1 since Q(0) = 0. The normalized quotient remains well defined when Q has zero constant coefficient.",
+      "clause": "normalized-quotient",
+      "conclusion": "B = F(Q) satisfies BQ = X. Cancelling X and the unit factor of Q from the equality for two candidate quotients proves uniqueness.",
+      "definitions": "The target defines B as the substitution F(Q). The composition identity (XF)(Q(X)) = Q(X)F(Q(X)) = X identifies the specified quotient.",
+      "dependencies": "Frozen a158119F and a158119Q define the substitution. Upstream quotient_equation at lines 65–68 derives BQ = X from the matching inverse identity.",
+      "hypotheses": "Q has constant coefficient zero and linear coefficient one, so it is X times a unit with constant coefficient one. Multiplication by X is injective.",
+      "nonvacuity": "Formal composition explicitly supplies B and preserves integer coefficients. This realizes the quotient equation within the given series ring.",
+      "quantifiers": "The equation determines B uniquely for the fixed Q. Its definition precedes the quantification over the natural index m.",
+      "scope_and_credit": "MATHEMATICA line 307 names its quotient A[x]. The frozen notation B matches the A157308 series named B in the OEIS EXAMPLE section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the coefficient is B(0) = 1. At m = 1 the degree is two, and OEIS lists the A157308 coefficient −1 whose absolute value is 1.",
+      "clause": "unsigned-even-bisection",
+      "conclusion": "The target extracts degrees 0, 2, 4 and onward, then takes absolute values as the OEIS MATHEMATICA coefficient-list bisection does.",
+      "definitions": "a158119Term applies integer natAbs to the coefficient at 2 * m of a158119B, yielding the natural number specified by the absolute-value signs.",
+      "dependencies": "The construction uses a158119B, Mathlib coefficient extraction and Int.natAbs. OEIS NAME, OFFSET, EXAMPLE and MATHEMATICA identify the sequence.",
+      "hypotheses": "The coefficient belongs to ℤ because B is an integer formal power series. Integer absolute value is defined for coefficients of either sign.",
+      "nonvacuity": "Integer coefficient extraction and natAbs are defined at every m. The observed degree-zero and degree-two terms both lie in this domain.",
+      "quantifiers": "The sequence is defined for every natural m, starting at zero. The factor 2 selects even coefficient degrees while m itself takes all natural values.",
+      "scope_and_credit": "The alternate signed series A157310 gives the same unsigned even bisection A158119, as shown by the two representations in OEIS EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The disjunction covers m = 0 explicitly and m = 1 by j = 0. It covers higher powers of two and excludes positive nonpowers of two.",
+      "clause": "all-index-parity-iff",
+      "conclusion": "The biconditional gives both directions between oddness and the disjunction m = 0 or m = 2 to the jth power for some natural j.",
+      "definitions": "Odd of the natural output of a158119Term is equivalent to congruence to 1 modulo 2. The expression 2 ^ j is a natural power with base exactly 2.",
+      "dependencies": "The target depends on a158119Term and Mathlib natural-number oddness. The pinned theorem result gives later proof evidence for the same proposition.",
+      "hypotheses": "The sequence is fixed by the integer OGF, inverse, quotient and coefficient definitions. The proposition applies to every natural index unconditionally.",
+      "nonvacuity": "The universal domain is inhabited and includes the original zero and one terms. The assertion also determines evenness at positive nonpowers of two.",
+      "quantifiers": "The outer quantifier is universal over natural m, including zero, and the inner quantifier is existential over natural j, allowing j = 0.",
+      "scope_and_credit": "OEIS A158119 FORMULA item 2 is signed by Paul D. Hanna on March 16, 2009. The TrureTuring theorem is credited separately as the later Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "820efa0e10ac172083c45a77e7340d0c00cdb397266aa1a5fab3e3bf6fa6205f",
+  "repository": "lean4human/L4H-20261210-105955-A93E-HannaA158119OriginalParity",
+  "reviewer_operation": "site-review--iYEWCncFVMYJLzTqjFUSi4pQEFUcQ413iQSv8fRGVY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry states one conjecture at FORMULA item 2. NAME and OFFSET identify the unsigned bisection and its zero-based index, EXAMPLE gives the two signed representations, and MATHEMATICA gives the factorial-product OGF, reversion quotient and absolute even extraction. The six frozen README and Lean anchors account for the complete construction and both directions of the parity biconditional at every natural m. The scope includes zero and one. FORMULA items 1 and 3 give a continued fraction and an asymptotic formula.",
+  "source_digest": "1c8e17f95e527f4516e3504530df311a25d9765da5d85000cdf3c1d53ee13b8c",
+  "target_id": "proposition"
+}
