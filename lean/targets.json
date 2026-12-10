@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105955-A93E-HannaA158119OriginalParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In $\\mathbb{Z}[[X]]$, form the ordinary generating series\n$$\nF(X)=\\sum_{n\\ge 0} n!\\,X^n\\prod_{k=1}^{n}(1+2kX)^{-1}.\n$$\nLet $Q(X)$ be the compositional inverse of $XF(X)$ with $Q(0)=0$. Define $B(X)$ by $B(X)Q(X)=X$, and set $a(m)=\\left|[X^{2m}]B(X)\\right|$ for every $m\\in\\mathbb{N}$. This is the unsigned even-indexed subsequence of OEIS A157308.\n\nPaul D. Hanna conjectured that, for every $m\\in\\mathbb{N}$,\n$$\na(m)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\nm=0\\ \\text{or}\\ \\exists j\\in\\mathbb{N},\\ m=2^j.\n$$",
+          "title": "Hanna’s parity conjecture for OEIS A158119",
+          "value": "The conjecture specifies the parity of every term of the unsigned bisection of the reversion quotient."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{Z}[[X]]$ 中取普通生成级数\n$$\nF(X)=\\sum_{n\\ge 0} n!\\,X^n\\prod_{k=1}^{n}(1+2kX)^{-1}.\n$$\n设 $Q(X)$ 是 $XF(X)$ 的复合逆，满足 $Q(0)=0$。用 $B(X)Q(X)=X$ 定义 $B(X)$，并对每个 $m\\in\\mathbb{N}$ 令 $a(m)=\\left|[X^{2m}]B(X)\\right|$。这就是将 OEIS A157308 的偶下标项逐项取绝对值得到的数列。\n\nPaul D. Hanna 猜想，对每个 $m\\in\\mathbb{N}$，都有\n$$\na(m)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\nm=0\\ \\text{或}\\ \\exists j\\in\\mathbb{N},\\ m=2^j.\n$$",
+          "title": "Hanna 的 OEIS A158119 奇偶性猜想",
+          "value": "该猜想确定了复合逆所定义的商在每个偶下标处取绝对值所得数列的奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A158119, FORMULA, second item, signed by Paul D. Hanna on March 16, 2009.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A158119. TrureTuring’s HannaA158119Parity.result proves the full equivalence for the original unsigned even bisection.",
+        "revision": "14d99edfb07756705987fa6318081d92887575e8",
+        "sha256": "1c8e17f95e527f4516e3504530df311a25d9765da5d85000cdf3c1d53ee13b8c"
+      },
+      "state": "preparing",
+      "target_digest": "2769eecdd48015da452be1862ebf13f1a69cc59add9c035bba530a0223bfb9dc"
+    }
+  }
 }
