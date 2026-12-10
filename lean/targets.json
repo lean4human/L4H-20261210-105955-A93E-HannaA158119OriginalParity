@@ -24,6 +24,30 @@
           "value": "该猜想确定了复合逆所定义的商在每个偶下标处取绝对值所得数列的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 0 summand is one and gives F(0) = 1. The quotient has B(0) = 1, the case m = 0 is explicit, and m = 1 is the power 2 ^ 0.",
+        "correspondence": {
+          "conclusion": "The target states both directions between Odd (a158119Term m) and the criterion m = 0 or m = 2 ^ j for some natural j.",
+          "correspondence": "The target uses a shifted finite product range, interprets the sum coefficientwise, uses formal substitution inversion and takes the absolute coefficient at degree 2m.",
+          "definitions": "The factorial-product OGF in MATHEMATICA line 305 defines F. Reversion at line 307 gives Q and the quotient B, and line 309 takes absolute values of even-degree coefficients.",
+          "hypotheses": "The constant and linear coefficients used for formal reversion are derived from the defining series. The parity proposition applies unconditionally to every natural index.",
+          "reviewer": "site-review--iYEWCncFVMYJLzTqjFUSi4pQEFUcQ413iQSv8fRGVY",
+          "scope": "The sole conjecture covers the original A158119 sequence at every natural index. A157308 and A157310 give the same unsigned even bisection, while nearby OEIS formulas describe other identities.",
+          "source_statement": "OEIS A158119 FORMULA item 2 says that a(m) is congruent to 1 modulo 2 exactly when m is a power of two or m is zero. The frozen statement spells out the natural-number quantifiers."
+        },
+        "dependencies": "The target imports Mathlib for formal power series and natural-number parity. The solution separately imports the fixed TrureTuring module containing the later proof.",
+        "domains": "F, Q and B belong to PowerSeries ℤ. The variables m and j are natural numbers starting at zero. Degree 2m and natAbs encode the unsigned even bisection.",
+        "evidence": {
+          "audit_sha256": "8896620812d1902993cd00802ebb4d8357d5584d4c5a32e9faf392d46f96b221",
+          "owner_pull_request": 1,
+          "proposal_sha256": "820efa0e10ac172083c45a77e7340d0c00cdb397266aa1a5fab3e3bf6fa6205f"
+        },
+        "nonvacuity": "The integer series, their normalized quotient and the coefficient function are defined independently of the assertion, which applies to every natural index including positive nonpowers of two.",
+        "preparer": "site-publication-14d99edfb07756705987fa6318081d92887575e8",
+        "reviewer": "site-review--iYEWCncFVMYJLzTqjFUSi4pQEFUcQ413iQSv8fRGVY",
+        "source_sha256": "1c8e17f95e527f4516e3504530df311a25d9765da5d85000cdf3c1d53ee13b8c",
+        "target_digest": "2769eecdd48015da452be1862ebf13f1a69cc59add9c035bba530a0223bfb9dc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "14d99edfb07756705987fa6318081d92887575e8",
         "sha256": "1c8e17f95e527f4516e3504530df311a25d9765da5d85000cdf3c1d53ee13b8c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2769eecdd48015da452be1862ebf13f1a69cc59add9c035bba530a0223bfb9dc"
     }
   }

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In $\\mathbb{Z}[[X]]$, form the ordinary generating series\n$$\nF(X)=\\sum_{n\\ge 0} n!\\,X^n\\prod_{k=1}^{n}(1+2kX)^{-1}.\n$$",
+      "id": "original-ogf",
+      "lean_fragment": "noncomputable def a158119Summand (n : ℕ) : PowerSeries ℤ :=\n  C (n.factorial : ℤ) * X ^ n *\n    ∏ k ∈ Finset.range n, invOfUnit (1 + C (2 * (k + 1) : ℤ) * X) 1\n\n/-- The original infinite OGF, interpreted coefficientwise. -/\nnoncomputable def a158119F : PowerSeries ℤ :=\n  mk fun d => ∑ᶠ n : ℕ, coeff d (a158119Summand n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product for $n=0$ is $1$, and the sum is interpreted coefficient by coefficient.",
+      "id": "coefficientwise-empty-product",
+      "lean_fragment": "private theorem a158119FCoeff (d : ℕ) :\n    coeff d a158119F = ∑ n ∈ Finset.range (d + 1), coeff d (a158119Summand n) := by\n  classical",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q(X)$ be the compositional inverse of $XF(X)$ with $Q(0)=0$.",
+      "id": "formal-reversion",
+      "lean_fragment": "private theorem a158119LinearUnit : IsUnit (coeff 1 (X * a158119F)) := by\n  simp [coeff_zero_eq_constantCoeff, a158119FZero]\n\nnoncomputable def a158119Q : PowerSeries ℤ := (X * a158119F).substInvOfIsUnit a158119LinearUnit",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $B(X)$ by $B(X)Q(X)=X$, and set",
+      "id": "normalized-quotient",
+      "lean_fragment": "noncomputable def a158119B : PowerSeries ℤ := a158119F.subst a158119Q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "set $a(m)=\\left|[X^{2m}]B(X)\\right|$ for every $m\\in\\mathbb{N}$. This is the unsigned even-indexed subsequence of OEIS A157308.",
+      "id": "unsigned-even-bisection",
+      "lean_fragment": "noncomputable def a158119Term (m : ℕ) : ℕ := (coeff (2 * m) a158119B).natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that, for every $m\\in\\mathbb{N}$,\n$$\na(m)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\nm=0\\ \\text{or}\\ \\exists j\\in\\mathbb{N},\\ m=2^j.\n$$",
+      "id": "all-index-parity-iff",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ m : ℕ, Odd (a158119Term m) ↔ m = 0 ∨ ∃ j : ℕ, m = 2 ^ j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14d99edfb07756705987fa6318081d92887575e8",
+  "reading": {
+    "en": {
+      "contribution": "The target reproduces the integer ordinary generating series and its normalized reversion quotient, and states the full parity equivalence for the absolute even coefficients.",
+      "credit": "Paul D. Hanna proposed the conjecture in OEIS A158119 FORMULA item 2 on March 16, 2009. Jean-François Alcover is credited for the MATHEMATICA construction. The pinned TrureTuring theorem provides the later formal proof.",
+      "motivation": "Determine precisely which entries of the unsigned even bisection of the original factorial-product reversion quotient are odd, over all natural indices.",
+      "statement": "In $\\mathbb{Z}[[X]]$, form the ordinary generating series\n$$\nF(X)=\\sum_{n\\ge 0} n!\\,X^n\\prod_{k=1}^{n}(1+2kX)^{-1}.\n$$\nLet $Q(X)$ be the compositional inverse of $XF(X)$ with $Q(0)=0$. Define $B(X)$ by $B(X)Q(X)=X$, and set $a(m)=\\left|[X^{2m}]B(X)\\right|$ for every $m\\in\\mathbb{N}$. This is the unsigned even-indexed subsequence of OEIS A157308.\n\nPaul D. Hanna conjectured that, for every $m\\in\\mathbb{N}$,\n$$\na(m)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\nm=0\\ \\text{or}\\ \\exists j\\in\\mathbb{N},\\ m=2^j.\n$$",
+      "title": "Hanna’s parity conjecture for OEIS A158119"
+    },
+    "zh": {
+      "contribution": "该目标在整数形式幂级数环中保留逐系数定义的普通生成级数及其复合逆商，并陈述偶次系数取绝对值后奇偶性的完整双向等价式。",
+      "credit": "Paul D. Hanna 于 2009 年 3 月 16 日在 OEIS A158119 的 FORMULA 栏第二条提出猜想。MATHEMATICA 构造署名 Jean-François Alcover。固定版本的 TrureTuring 声明提供后续形式化证明。",
+      "motivation": "由原始阶乘乘积普通生成级数构造复合逆商，逐项取偶次系数的绝对值，再确定所得数列在所有自然数下标处的奇偶性。",
+      "statement": "在 $\\mathbb{Z}[[X]]$ 中取普通生成级数\n$$\nF(X)=\\sum_{n\\ge 0} n!\\,X^n\\prod_{k=1}^{n}(1+2kX)^{-1}.\n$$\n设 $Q(X)$ 是 $XF(X)$ 的复合逆，满足 $Q(0)=0$。用 $B(X)Q(X)=X$ 定义 $B(X)$，并对每个 $m\\in\\mathbb{N}$ 令 $a(m)=\\left|[X^{2m}]B(X)\\right|$。这就是将 OEIS A157308 的偶下标项逐项取绝对值得到的数列。\n\nPaul D. Hanna 猜想，对每个 $m\\in\\mathbb{N}$，都有\n$$\na(m)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\nm=0\\ \\text{或}\\ \\exists j\\in\\mathbb{N},\\ m=2^j.\n$$",
+      "title": "Hanna 的 OEIS A158119 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105955-A93E-HannaA158119OriginalParity",
+  "review_scope": {
+    "boundary_cases": "The n = 0 summand is one and gives F(0) = 1. The quotient has B(0) = 1, the case m = 0 is explicit, and m = 1 is the power 2 ^ 0.",
+    "correspondence": {
+      "conclusion": "The target states both directions between Odd (a158119Term m) and the criterion m = 0 or m = 2 ^ j for some natural j.",
+      "correspondence": "The target uses a shifted finite product range, interprets the sum coefficientwise, uses formal substitution inversion and takes the absolute coefficient at degree 2m.",
+      "definitions": "The factorial-product OGF in MATHEMATICA line 305 defines F. Reversion at line 307 gives Q and the quotient B, and line 309 takes absolute values of even-degree coefficients.",
+      "hypotheses": "The constant and linear coefficients used for formal reversion are derived from the defining series. The parity proposition applies unconditionally to every natural index.",
+      "reviewer": "site-review--iYEWCncFVMYJLzTqjFUSi4pQEFUcQ413iQSv8fRGVY",
+      "scope": "The sole conjecture covers the original A158119 sequence at every natural index. A157308 and A157310 give the same unsigned even bisection, while nearby OEIS formulas describe other identities.",
+      "source_statement": "OEIS A158119 FORMULA item 2 says that a(m) is congruent to 1 modulo 2 exactly when m is a power of two or m is zero. The frozen statement spells out the natural-number quantifiers."
+    },
+    "dependencies": "The target imports Mathlib for formal power series and natural-number parity. The solution separately imports the fixed TrureTuring module containing the later proof.",
+    "domains": "F, Q and B belong to PowerSeries ℤ. The variables m and j are natural numbers starting at zero. Degree 2m and natAbs encode the unsigned even bisection.",
+    "nonvacuity": "The integer series, their normalized quotient and the coefficient function are defined independently of the assertion, which applies to every natural index including positive nonpowers of two.",
+    "preparer": "site-publication-14d99edfb07756705987fa6318081d92887575e8",
+    "reviewer": "site-review--iYEWCncFVMYJLzTqjFUSi4pQEFUcQ413iQSv8fRGVY",
+    "source_sha256": "1c8e17f95e527f4516e3504530df311a25d9765da5d85000cdf3c1d53ee13b8c",
+    "target_digest": "2769eecdd48015da452be1862ebf13f1a69cc59add9c035bba530a0223bfb9dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A158119, FORMULA, second item, signed by Paul D. Hanna on March 16, 2009.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A158119. TrureTuring’s HannaA158119Parity.result proves the full equivalence for the original unsigned even bisection.",
+    "revision": "14d99edfb07756705987fa6318081d92887575e8",
+    "sha256": "1c8e17f95e527f4516e3504530df311a25d9765da5d85000cdf3c1d53ee13b8c"
+  },
+  "source_digest": "1c8e17f95e527f4516e3504530df311a25d9765da5d85000cdf3c1d53ee13b8c",
+  "sources": {
+    "README.md": {
+      "sha256": "1c8e17f95e527f4516e3504530df311a25d9765da5d85000cdf3c1d53ee13b8c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\nnoncomputable def a158119Summand (n : ℕ) : PowerSeries ℤ :=\n  C (n.factorial : ℤ) * X ^ n *\n    ∏ k ∈ Finset.range n, invOfUnit (1 + C (2 * (k + 1) : ℤ) * X) 1\n\n/-- The original infinite OGF, interpreted coefficientwise. -/\nnoncomputable def a158119F : PowerSeries ℤ :=\n  mk fun d => ∑ᶠ n : ℕ, coeff d (a158119Summand n)\n\nprivate theorem a158119SummandOrder (n : ℕ) : (X : PowerSeries ℤ) ^ n ∣ a158119Summand n := by\n  refine ⟨C (n.factorial : ℤ) *\n    ∏ k ∈ Finset.range n, invOfUnit (1 + C (2 * (k + 1) : ℤ) * X) 1, ?_⟩\n  dsimp [a158119Summand]\n  ring\n\nprivate theorem a158119FCoeff (d : ℕ) :\n    coeff d a158119F = ∑ n ∈ Finset.range (d + 1), coeff d (a158119Summand n) := by\n  classical\n  rw [a158119F, coeff_mk]\n  apply finsum_eq_sum_of_support_subset\n  intro n hn\n  change coeff d (a158119Summand n) ≠ 0 at hn\n  simp only [Finset.mem_coe, Finset.mem_range]\n  by_contra h\n  exact hn (X_pow_dvd_iff.mp (a158119SummandOrder n) d (by omega))\n\nprivate theorem a158119FZero : constantCoeff a158119F = 1 := by\n  rw [← coeff_zero_eq_constantCoeff, a158119FCoeff]\n  simp [a158119Summand]\n\nprivate theorem a158119LinearUnit : IsUnit (coeff 1 (X * a158119F)) := by\n  simp [coeff_zero_eq_constantCoeff, a158119FZero]\n\nnoncomputable def a158119Q : PowerSeries ℤ := (X * a158119F).substInvOfIsUnit a158119LinearUnit\n\n/-- Formal substitution gives the normalized quotient. -/\nnoncomputable def a158119B : PowerSeries ℤ := a158119F.subst a158119Q\n\nnoncomputable def a158119Term (m : ℕ) : ℕ := (coeff (2 * m) a158119B).natAbs\n\ndef wishpool_target_prop : Prop := ∀ m : ℕ, Odd (a158119Term m) ↔ m = 0 ∨ ∃ j : ℕ, m = 2 ^ j\n",
+    "state": "preparing",
+    "target_digest": "2769eecdd48015da452be1862ebf13f1a69cc59add9c035bba530a0223bfb9dc"
+  },
+  "target_id": "proposition"
+}
